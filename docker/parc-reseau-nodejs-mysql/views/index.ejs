@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+  <div class="toolbar">
+    <h2>Inventaire des équipements</h2>
+    <a class="btn btn-primary" href="/equipements/new">+ Ajouter un équipement</a>
+  </div>
+
+  <% if (equipements.length === 0) { %>
+    <p class="empty">Aucun équipement pour le moment. Cliquez sur « Ajouter un équipement ».</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Adresse IP</th>
+          <th>Site</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% equipements.forEach(function (equipement) { %>
+          <tr>
+            <td><%= equipement.id %></td>
+            <td><%= equipement.nom %></td>
+            <td><%= equipement.type %></td>
+            <td class="mono"><%= equipement.adresse_ip %></td>
+            <td><%= equipement.site %></td>
+            <td class="actions">
+              <a class="btn btn-small" href="/equipements/<%= equipement.id %>/edit">Modifier</a>
+              <form action="/equipements/<%= equipement.id %>/delete" method="POST" onsubmit="return confirm('Supprimer cet équipement ?');">
+                <button type="submit" class="btn btn-small btn-danger">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+
+<%- include('partials/footer') %>

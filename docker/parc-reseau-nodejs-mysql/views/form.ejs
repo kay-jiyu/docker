@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+  <div class="toolbar">
+    <h2><%= title %></h2>
+    <a class="btn" href="/">Retour à la liste</a>
+  </div>
+
+  <form action="<%= formAction %>" method="POST" class="card">
+    <div class="field">
+      <label for="nom">Nom de l'équipement</label>
+      <input type="text" id="nom" name="nom" required
+             value="<%= equipement ? equipement.nom : '' %>">
+    </div>
+
+    <div class="field">
+      <label for="type">Type</label>
+      <select id="type" name="type" required>
+        <% types.forEach(function (t) { %>
+          <option value="<%= t %>" <%= equipement && equipement.type === t ? 'selected' : '' %>><%= t %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="adresse_ip">Adresse IP</label>
+      <input type="text" id="adresse_ip" name="adresse_ip" required
+             placeholder="10.10.0.1"
+             value="<%= equipement ? equipement.adresse_ip : '' %>">
+    </div>
+
+    <div class="field">
+      <label for="site">Site</label>
+      <input type="text" id="site" name="site" required
+             placeholder="Siège Cotonou"
+             value="<%= equipement ? equipement.site : '' %>">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </form>
+
+<%- include('partials/footer') %>
